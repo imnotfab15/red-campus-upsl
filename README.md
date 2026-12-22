@@ -18,23 +18,51 @@ La nueva red separa a cada perfil, reparte las direcciones de forma automática 
 
 ## 👀 Qué vas a encontrar
 
-### El campus en planos
+El proyecto tiene tres partes: **dónde va cada cable**, **cómo viaja la información** y **quién puede usar cada recurso**.
 
-Nueve láminas con la ubicación de tomas, puntos de acceso, bandejas y gabinetes, según las normas ANSI/TIA-568, 569, 606 y 607.
+1. [📐 Planos para AutoCAD](#-1-planos-para-autocad)
+2. [🌐 Red en Cisco Packet Tracer](#-2-red-en-cisco-packet-tracer)
+3. [🖥️ Servicios en Windows Server](#%EF%B8%8F-3-servicios-en-windows-server)
+
+---
+
+### 📐 1. Planos para AutoCAD
+
+Nueve láminas del cableado estructurado, según las normas ANSI/TIA-568, 569, 606 y 607. Están en [PDF](planos/planos.pdf) para verlas y en [DXF](planos/planos.dxf) para abrirlas en AutoCAD.
+
+#### 1.1 Plano general del campus
+
+Los tres pabellones, el patio central y el recorrido de la fibra óptica, con la longitud de cada tramo y sus cajas de paso.
 
 ![Plano general del campus con los tres pabellones y el recorrido de la fibra](imagenes/plano-campus.webp)
 
+#### 1.2 Plantas por piso
+
+La ubicación de tomas de red, puntos de acceso, bandejas y gabinetes en aulas, laboratorios, biblioteca y oficinas.
+
 ![Plano del piso 1 del pabellón B, con los laboratorios 1 y 2](imagenes/plano-laboratorios.webp)
 
-### Un anillo de fibra que resiste un corte
+#### 1.3 Cuarto de equipos y detalles
 
-Si se rompe un enlace entre pabellones, queda otro camino. Rapid PVST+ bloquea el enlace de respaldo para que no se forme un bucle.
+La distribución del cuarto de equipos, los racks y la forma de instalar cada toma.
 
-![Diagrama físico: pabellones, cuartos de telecomunicaciones y fibra](imagenes/diagrama-fisico.webp)
+![Lámina de detalles: cuarto de equipos, racks y salida de telecomunicaciones](imagenes/plano-cuarto-equipos.webp)
 
-### Una red por perfil
+#### 1.4 Cableado vertical y metrados
 
-Un switch multicapa enruta entre las VLAN, OSPF entrega la salida a Internet y NAT traduce las direcciones.
+Cómo se conectan los pisos y los pabellones, con la lista de materiales y el etiquetado.
+
+![Diagrama vertical del cableado estructurado y cuadros de metrados](imagenes/plano-cableado-vertical.webp)
+
+---
+
+### 🌐 2. Red en Cisco Packet Tracer
+
+La red completa simulada: 13 switches, routers, 24 puntos de acceso y una salida a Internet también simulada. Es la imagen que abre esta página.
+
+#### 2.1 Una red por perfil
+
+Diez VLAN separan a estudiantes, docentes, administrativos, soporte, servidores, impresoras, Wi-Fi y gestión. Un switch multicapa enruta entre ellas, OSPF entrega la salida a Internet y NAT traduce las direcciones.
 
 ![Diagrama lógico: proveedor, router de borde, núcleo, distribución y acceso](imagenes/diagrama-logico.webp)
 
@@ -58,29 +86,67 @@ La VLAN 999 queda como nativa en los troncales, sin equipos.
 
 </details>
 
-### Invitados con Internet, pero sin acceso a la red interna 📶
+#### 2.2 Un anillo de fibra que resiste un corte
+
+Si se rompe un enlace entre pabellones, queda otro camino. Rapid PVST+ bloquea el enlace de respaldo para que no se forme un bucle.
+
+![Diagrama físico: pabellones, cuartos de telecomunicaciones y fibra](imagenes/diagrama-fisico.webp)
+
+#### 2.3 Wi-Fi para invitados, sin acceso a la red interna 📶
 
 Una ACL en el núcleo bloquea a los visitantes. La prueba lo muestra: el invitado llega a Internet y no al servidor.
 
 ![Pruebas de Wi-Fi: señal, ping de un estudiante y bloqueo de un invitado](imagenes/wifi-invitados.webp)
 
-### Un paquete, salto a salto
+#### 2.4 Un paquete, salto a salto
 
 Qué cambia y qué se mantiene cuando un paquete cruza la red: las MAC en cada enlace, la IP de origen con NAT y el TTL en cada router.
 
 ![Comparación de MAC, IP y TTL antes y después del router](imagenes/recorrido-paquete.webp)
 
-### Permisos probados en los dos sentidos 🔐
+---
 
-Active Directory, DHCP, carpetas con cuotas, colas de impresión y directivas de grupo. No solo se probó lo que cada perfil puede hacer, también lo que **no**.
+### 🖥️ 3. Servicios en Windows Server
+
+Un servidor con Windows Server 2022 y un cliente con Windows 11, en máquinas virtuales de VirtualBox. Los usuarios que aparecen son de prueba.
+
+#### 3.1 Dominio y cuentas
+
+Active Directory con el dominio `upsl.local`: cada persona entra con su cuenta y recibe los permisos de su grupo.
+
+![Unión de la PC al dominio e inicio de sesión de un usuario de prueba](imagenes/dominio.webp)
+
+#### 3.2 Carpetas compartidas y cuotas
+
+Permisos por grupo y un límite de espacio: 500 MB para estudiantes y 2 GB para docentes y administrativos.
+
+![Permisos por carpeta y pruebas de acceso rechazado y de cuota](imagenes/carpetas-cuotas.webp)
+
+#### 3.3 Impresión compartida
+
+Dos colas de impresión con permisos distintos. Solo soporte puede cancelar los trabajos de otros.
+
+![Permisos de las dos colas de impresión y sus pruebas](imagenes/impresion.webp)
+
+#### 3.4 Contraseñas y directivas de grupo 🔐
+
+La cuenta se bloquea tras tres intentos fallidos. En las sesiones de estudiantes, una directiva bloquea el Panel de control y conecta sus carpetas.
+
+![Directiva de cuentas, bloqueo por intentos y GPO de laboratorio](imagenes/directivas.webp)
+
+#### 3.5 Permisos probados en los dos sentidos
+
+No solo se probó lo que cada perfil puede hacer, también lo que **no**.
 
 ![Lista de accesos permitidos y rechazados por usuario de prueba](imagenes/accesos.webp)
 
-### Una falla y cómo se encontró 🔎
+#### 3.6 Una falla y cómo se encontró 🔎
 
 El cliente se quedó sin IP. Se revisó por capas, desde el cliente hasta el servidor, y la causa era un ámbito DHCP desactivado.
 
 ![Diagnóstico del DHCP en cuatro pasos y su corrección](imagenes/diagnostico-dhcp.webp)
+
+---
 
 ## 📁 Archivos
 
