@@ -100,4 +100,4 @@ Es una simulación académica: no se instalaron equipos ni cables reales. En Pac
 
 Proyecto final del curso Redes y Comunicación de Datos, Facultad de Ingeniería de Sistemas, Universidad Nacional San Luis Gonzaga (Ica, Perú), 2026.
 
-**Trabajo grupal de cinco integrantes:** Mateo Carrasco Zapata, Yadhira Pecho Sotomayor, [Fabiana Pineda Kú](https://github.com/imnotfab15) y dos personas más, que no se nombran.
+**Trabajo grupal:** [Fabiana Pineda Kú](https://github.com/imnotfab15), Mateo Carrasco Zapata y Yadhira Pecho Sotomayor.
